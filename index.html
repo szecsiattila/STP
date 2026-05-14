@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STP Kvíz</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#0f172a;
+    color:white;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    background:#1e293b;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+h1{
+    text-align:center;
+    color:#38bdf8;
+}
+
+.question{
+    background:#334155;
+    padding:18px;
+    margin-bottom:25px;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.question h3{
+    margin-top:0;
+}
+
+button{
+    background:#38bdf8;
+    border:none;
+    padding:14px 24px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#0ea5e9;
+}
+
+.result{
+    margin-top:25px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.correct{
+    color:#22c55e;
+}
+
+.wrong{
+    color:#ef4444;
+}
+
+.feedback{
+    margin-top:10px;
+    font-weight:bold;
+}
+
+code{
+    background:#0f172a;
+    color:#facc15;
+    padding:2px 6px;
+    border-radius:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>STP - Spanning Tree Protocol Kvíz</h1>
+
+<form id="quizForm">
+
+<div class="question">
+<h3>1. Mi az STP elsődleges célja?</h3>
+
+<label><input type="radio" name="q1" value="a"> VLAN-ok létrehozása</label><br>
+<label><input type="radio" name="q1" value="b"> Hurokmentes Layer2 hálózat biztosítása</label><br>
+<label><input type="radio" name="q1" value="c"> DHCP kiosztás</label>
+</div>
+
+<div class="question">
+<h3>2. Mi történhet STP nélkül redundáns kapcsolatok esetén?</h3>
+
+<label><input type="radio" name="q2" value="a"> Broadcast vihar</label><br>
+<label><input type="radio" name="q2" value="b"> Gyorsabb internet</label><br>
+<label><input type="radio" name="q2" value="c"> IP-cím ütközés</label>
+</div>
+
+<div class="question">
+<h3>3. Melyik switch lesz Root Bridge?</h3>
+
+<label><input type="radio" name="q3" value="a"> A legnagyobb MAC című</label><br>
+<label><input type="radio" name="q3" value="b"> A legkisebb Bridge ID-jű</label><br>
+<label><input type="radio" name="q3" value="c"> A leggyorsabb switch</label>
+</div>
+
+<div class="question">
+<h3>4. Mennyi az alapértelmezett STP priority?</h3>
+
+<label><input type="radio" name="q4" value="a"> 4096</label><br>
+<label><input type="radio" name="q4" value="b"> 8192</label><br>
+<label><input type="radio" name="q4" value="c"> 32768</label>
+</div>
+
+<div class="question">
+<h3>5. Melyik parancs állítja Rapid PVST módba a switch-et?</h3>
+
+<label><input type="radio" name="q5" value="a"> spanning-tree mode rapid-pvst</label><br>
+<label><input type="radio" name="q5" value="b"> spanning-tree enable</label><br>
+<label><input type="radio" name="q5" value="c"> stp rapid enable</label>
+</div>
+
+<div class="question">
+<h3>6. Melyik parancs teszi az S1-et root bridge-é?</h3>
+
+<label><input type="radio" name="q6" value="a"> spanning-tree vlan 1 priority 65535</label><br>
+<label><input type="radio" name="q6" value="b"> spanning-tree vlan 1 priority 4096</label><br>
+<label><input type="radio" name="q6" value="c"> spanning-tree root enable</label>
+</div>
+
+<div class="question">
+<h3>7. Mit jelent az Alternate Port?</h3>
+
+<label><input type="radio" name="q7" value="a"> Tartalék port</label><br>
+<label><input type="radio" name="q7" value="b"> DHCP port</label><br>
+<label><input type="radio" name="q7" value="c"> VLAN trunk port</label>
+</div>
+
+<div class="question">
+<h3>8. Milyen állapotban van az Alternate Port?</h3>
+
+<label><input type="radio" name="q8" value="a"> Forwarding</label><br>
+<label><input type="radio" name="q8" value="b"> Blocking</label><br>
+<label><input type="radio" name="q8" value="c"> Shutdown</label>
+</div>
+
+<div class="question">
+<h3>9. Melyik parancs mutatja az STP állapotot?</h3>
+
+<label><input type="radio" name="q9" value="a"> show vlan</label><br>
+<label><input type="radio" name="q9" value="b"> show interfaces</label><br>
+<label><input type="radio" name="q9" value="c"> show spanning-tree</label>
+</div>
+
+<div class="question">
+<h3>10. Mit kell látnod a Root Bridge-en?</h3>
+
+<label><input type="radio" name="q10" value="a"> This bridge is the root</label><br>
+<label><input type="radio" name="q10" value="b"> Root bridge disabled</label><br>
+<label><input type="radio" name="q10" value="c"> STP not active</label>
+</div>
+
+<div class="question">
+<h3>11. Mi történik, ha az aktív kapcsolat megszakad?</h3>
+
+<label><input type="radio" name="q11" value="a"> A switch kikapcsol</label><br>
+<label><input type="radio" name="q11" value="b"> A blokkolt port forwarding állapotba kerülhet</label><br>
+<label><input type="radio" name="q11" value="c"> A VLAN törlődik</label>
+</div>
+
+<div class="question">
+<h3>12. Melyik port lesz Blocking az ábrában?</h3>
+
+<label><input type="radio" name="q12" value="a"> S1 G0/1</label><br>
+<label><input type="radio" name="q12" value="b"> S2 G0/2</label><br>
+<label><input type="radio" name="q12" value="c"> S3 G0/1</label>
+</div>
+
+<div class="question">
+<h3>13. Mi az STP egyik hátránya?</h3>
+
+<label><input type="radio" name="q13" value="a"> Nem működik Cisco switch-en</label><br>
+<label><input type="radio" name="q13" value="b"> Egyes redundáns linkeket blokkol</label><br>
+<label><input type="radio" name="q13" value="c"> Nem támogat VLAN-okat</label>
+</div>
+
+<div class="question">
+<h3>14. Mi az STP egyik nagy előnye?</h3>
+
+<label><input type="radio" name="q14" value="a"> Megakadályozza a Layer2 hurkokat</label><br>
+<label><input type="radio" name="q14" value="b"> Gyorsabbá teszi az internetet</label><br>
+<label><input type="radio" name="q14" value="c"> IP-címet oszt</label>
+</div>
+
+<div class="question">
+<h3>15. Melyik porttípus küldi a legjobb BPDU-t?</h3>
+
+<label><input type="radio" name="q15" value="a"> Root Port</label><br>
+<label><input type="radio" name="q15" value="b"> Designated Port</label><br>
+<label><input type="radio" name="q15" value="c"> Disabled Port</label>
+</div>
+
+<button type="button" onclick="checkQuiz()">Kvíz kiértékelése</button>
+
+<div class="result" id="result"></div>
+
+</form>
+
+</div>
+
+<script>
+
+function checkQuiz(){
+
+const answers = {
+
+q1:{correct:"b",text:"Hurokmentes Layer2 hálózat biztosítása"},
+q2:{correct:"a",text:"Broadcast vihar"},
+q3:{correct:"b",text:"A legkisebb Bridge ID-jű"},
+q4:{correct:"c",text:"32768"},
+q5:{correct:"a",text:"spanning-tree mode rapid-pvst"},
+q6:{correct:"b",text:"spanning-tree vlan 1 priority 4096"},
+q7:{correct:"a",text:"Tartalék port"},
+q8:{correct:"b",text:"Blocking"},
+q9:{correct:"c",text:"show spanning-tree"},
+q10:{correct:"a",text:"This bridge is the root"},
+q11:{correct:"b",text:"A blokkolt port forwarding állapotba kerülhet"},
+q12:{correct:"c",text:"S3 G0/1"},
+q13:{correct:"b",text:"Egyes redundáns linkeket blokkol"},
+q14:{correct:"a",text:"Megakadályozza a Layer2 hurkokat"},
+q15:{correct:"b",text:"Designated Port"}
+
+};
+
+let score = 0;
+
+document.querySelectorAll(".feedback").forEach(el => el.remove());
+
+document.querySelectorAll(".question").forEach(q => {
+q.style.border = "none";
+});
+
+for(let q in answers){
+
+let selected = document.querySelector(`input[name="${q}"]:checked`);
+let firstInput = document.querySelector(`input[name="${q}"]`);
+
+if(!firstInput) continue;
+
+let questionDiv = firstInput.closest(".question");
+
+if(selected && selected.value === answers[q].correct){
+
+score++;
+
+questionDiv.style.border = "3px solid #22c55e";
+
+let feedback = document.createElement("div");
+feedback.className = "feedback";
+feedback.style.color = "#22c55e";
+feedback.innerHTML = "✔ Helyes válasz!";
+questionDiv.appendChild(feedback);
+
+}else{
+
+questionDiv.style.border = "3px solid #ef4444";
+
+let feedback = document.createElement("div");
+feedback.className = "feedback";
+feedback.style.color = "#ef4444";
+feedback.innerHTML = `✖ Helyes válasz: <b>${answers[q].text}</b>`;
+questionDiv.appendChild(feedback);
+
+}
+
+}
+
+const result = document.getElementById("result");
+
+result.innerHTML = `Eredmény: ${score} / 15`;
+
+if(score >= 13){
+
+result.className = "result correct";
+result.innerHTML += "<br>Kiváló! Az STP ma megmentette a hálózatot a broadcast apokalipszistől.";
+
+}else if(score >= 8){
+
+result.className = "result";
+result.innerHTML += "<br>Nem rossz. A hálózat még nem ég.";
+
+}else{
+
+result.className = "result wrong";
+result.innerHTML += "<br>Broadcast vihar közeleg. A switchek rettegnek.";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
